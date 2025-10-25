@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pengubah Tampilan Halaman Dinamis</title>
+    <style>
+        /* CSS Dasar dan Mode Default (Light Mode) */
+        body {
+            font-family: Arial, sans-serif; /* Font default */
+            background-color: white;
+            color: black;
+            transition: background-color 0.5s, color 0.5s, font-size 0.3s;
+            padding: 20px;
+        }
+
+        /* CSS untuk Dark Mode */
+        .dark-mode {
+            background-color: #121212; /* Abu-abu gelap/hitam */
+            color: #E0E0E0; /* Abu-abu muda/putih */
+        }
+
+        /* CSS untuk Tata Letak Kontrol */
+        .controls {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        .controls > div {
+            margin-bottom: 10px;
+        }
+
+        .controls label, .controls button {
+            margin-right: 10px;
+        }
+
+        /* Menambahkan gaya untuk mode gelap pada kontrol agar kontras */
+        .dark-mode .controls {
+            border-color: #333;
+            background-color: #1e1e1e;
+        }
+
+        /* Gaya untuk elemen teks untuk demonstrasi */
+        h1, p {
+            margin-bottom: 15px;
+        }
+
+        /* Font Styles */
+        .serif-font {
+            font-family: 'Times New Roman', Times, serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <h2>Kontrol Tampilan Halaman</h2>
+
+        <div>
+            <label for="bgColor">Warna Latar Belakang:</label>
+            <select id="bgColor" onchange="changeBackgroundColor(this.value)">
+                <option value="white">Putih (Default)</option>
+                <option value="lightblue">Biru Muda</option>
+                <option value="lightgreen">Hijau Muda</option>
+                <option value="lightcoral">Merah Muda</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Ukuran Font (Saat Ini: <span id="currentSize">16</span>px):</label>
+            <button onclick="changeFontSize(2)">Perbesar (+)</button>
+            <button onclick="changeFontSize(-2)">Perkecil (-)</button>
+        </div>
+
+        <div>
+            <button onclick="toggleDarkMode()">Toggle Dark/Light Mode</button>
+        </div>
+
+        <div>
+            <label for="fontStyle">Gaya Font:</label>
+            <select id="fontStyle" onchange="changeFontStyle(this.value)">
+                <option value="sans-serif">Sans-Serif (Default)</option>
+                <option value="serif">Serif</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="content">
+        <h1>Judul Halaman: Pengubah Tampilan Dinamis</h1>
+        <p>Ini adalah contoh teks paragraf. Anda dapat menggunakan kontrol di atas untuk mengubah tampilan halaman secara real-time.</p>
+        <p>Coba ubah warna latar belakang, ukuran font, alihkan mode gelap, dan ganti gaya font. Perubahan ini dilakukan menggunakan JavaScript murni.</p>
+    </div>
+
+    <script>
+        // Variabel untuk melacak ukuran font saat ini
+        let currentFontSize = 16;
+        const body = document.body;
+
+        /**
+         * 1. Change Background Color
+         * Mengubah warna latar belakang body
+         */
+        function changeBackgroundColor(color) {
+            // Jika Dark Mode aktif, jangan ubah background color agar konsisten.
+            // Biarkan Dark Mode yang mengatur warna latar belakang (gelap)
+            if (!body.classList.contains('dark-mode')) {
+                body.style.backgroundColor = color;
+            }
+        }
+
+        /**
+         * 2. Change Font Size
+         * Menambah atau mengurangi ukuran font body
+         */
+        function changeFontSize(change) {
+            currentFontSize += change;
+
+            // Batasan minimum dan maksimum agar teks tidak terlalu kecil/besar
+            if (currentFontSize < 10) currentFontSize = 10;
+            if (currentFontSize > 30) currentFontSize = 30;
+
+            body.style.fontSize = `${currentFontSize}px`;
+            
+            // Update nilai yang ditampilkan di UI
+            document.getElementById('currentSize').textContent = currentFontSize;
+        }
+
+        /**
+         * 3. Toggle Dark Mode
+         * Mengalihkan antara mode terang (default) dan mode gelap
+         */
+        function toggleDarkMode() {
+            body.classList.toggle('dark-mode');
+
+            // Jika Dark Mode dinonaktifkan, kembalikan warna latar belakang ke nilai dropdown/default
+            if (!body.classList.contains('dark-mode')) {
+                const selectedColor = document.getElementById('bgColor').value;
+                body.style.backgroundColor = selectedColor;
+            } else {
+                // Jika Dark Mode diaktifkan, pastikan background body sesuai dengan CSS .dark-mode
+                body.style.backgroundColor = ''; // Hapus style inline agar CSS .dark-mode yang bekerja
+            }
+        }
+
+        /**
+         * 4. Change Font Style (Bonus)
+         * Mengubah gaya font antara sans-serif dan serif
+         */
+        function changeFontStyle(style) {
+            if (style === 'serif') {
+                body.classList.add('serif-font');
+            } else {
+                body.classList.remove('serif-font');
+            }
+        }
+
+        // Inisialisasi: Pastikan ukuran font awal di UI sesuai
+        document.addEventListener('DOMContentLoaded', () => {
+             document.getElementById('currentSize').textContent = currentFontSize;
+        });
+
+    </script>
+</body>
+</html>
